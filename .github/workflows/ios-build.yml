@@ -10,6 +10,10 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: List Xcode
+        run: |
+          ls /Applications | grep -i xcode
+          xcodebuild -version
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
