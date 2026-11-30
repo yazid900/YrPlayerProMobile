@@ -14,8 +14,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Install workloads
-        run: dotnet workload install ios
+      - name: Restore workloads
+        run: dotnet workload restore YrPlayerProMobile.csproj
       - name: Build iOS
         run: dotnet build -f net10.0-ios -c Release
       - name: Publish IPA (unsigned)
