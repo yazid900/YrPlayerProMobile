@@ -21,8 +21,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<MauiIcon Include="Resources\AppIcon\appicon.png" />
-		<MauiSplashScreen Include="Resources\Splash\splash.png" Color="#006233" BaseSize="512,512" />
+		<!-- MauiIcon/MauiSplashScreen disabled for cloud build (actool simulator runtime mismatch) -->
+		<!-- <MauiIcon Include="Resources\AppIcon\appicon.png" /> -->
+		<!-- <MauiSplashScreen Include="Resources\Splash\splash.png" Color="#006233" BaseSize="512,512" /> -->
 		<MauiImage Include="Resources\Images\**\*.png" LogicalName="%(Filename)" />
 		<MauiFont Include="Resources\Fonts\*" />
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
