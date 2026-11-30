@@ -19,7 +19,7 @@ jobs:
       - name: Restore workloads
         run: dotnet workload restore YrPlayerProMobile.csproj
       - name: Build iOS
-        run: dotnet build -f net10.0-ios -c Release /p:EnableWindowsTargeting=true
+        run: dotnet build -f net10.0-ios -c Release -r ios-arm64 /p:EnableWindowsTargeting=true
       - name: Publish IPA (unsigned)
         run: |
           dotnet publish YrPlayerProMobile.csproj -f net10.0-ios -c Release -r ios-arm64 \
