@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:YrPlayerProMobile.Converters"
+             x:Class="YrPlayerProMobile.App">
+    <Application.Resources>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+        <converters:LogoSourceConverter x:Key="LogoSourceConverter" />
+
+        <!-- ===== هوية Yr Player Pro: أخضر جزائري + بطاقات بيضاء بحدود خضراء ===== -->
+        <Color x:Key="AppBar">#006233</Color>
+        <Color x:Key="AppBarDark">#004D28</Color>
+        <Color x:Key="BgTop">#0F8F53</Color>
+        <Color x:Key="BgBottom">#004D28</Color>
+
+        <Color x:Key="Card">#FFFFFF</Color>
+        <Color x:Key="CardStroke">#006233</Color>
+        <Color x:Key="Ink">#006233</Color>
+        <Color x:Key="InkSoft">#4F6B5C</Color>
+        <Color x:Key="Field">#F1FAF5</Color>
+        <Color x:Key="FieldStroke">#C9E6D6</Color>
+
+        <Color x:Key="Success">#1E9E57</Color>
+        <Color x:Key="Warning">#F29900</Color>
+        <Color x:Key="Info">#2F7DE1</Color>
+        <Color x:Key="Live">#D21034</Color>
+        <Color x:Key="Danger">#D32F2F</Color>
+
+        <!-- مفاتيح قديمة محفوظة حتى لا ينكسر أي مرجع؛ قيمها الآن بالهوية الجديدة -->
+        <Color x:Key="Bg">#00703B</Color>
+        <Color x:Key="BgSoft">#0E7F4B</Color>
+        <Color x:Key="Surface">#FFFFFF</Color>
+        <Color x:Key="Surface2">#F1FAF5</Color>
+        <Color x:Key="Divider">#C9E6D6</Color>
+        <Color x:Key="Primary">#006233</Color>
+        <Color x:Key="PrimaryDark">#004D28</Color>
+        <Color x:Key="Sky">#006233</Color>
+        <Color x:Key="Violet">#004D28</Color>
+        <Color x:Key="Error">#D32F2F</Color>
+        <Color x:Key="White">#FFFFFF</Color>
+        <Color x:Key="Muted">#D9F0E3</Color>
+        <Color x:Key="Faint">#8FB09E</Color>
+
+        <LinearGradientBrush x:Key="PageGradient" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#0F8F53" Offset="0" />
+            <GradientStop Color="#004D28" Offset="1" />
+        </LinearGradientBrush>
+
+        <Style TargetType="Page" ApplyToDerivedTypes="True">
+            <Setter Property="Background" Value="{StaticResource PageGradient}" />
+            <Setter Property="FlowDirection" Value="RightToLeft" />
+        </Style>
+
+        <!-- نصوص -->
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource White}" />
+            <Setter Property="FontFamily" Value="Tajawal" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <Style x:Key="Subtle" TargetType="Label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextColor" Value="{StaticResource Muted}" />
+        </Style>
+        <Style x:Key="CardTitle" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Ink}" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <Style x:Key="CardText" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource InkSoft}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalTextAlignment" Value="Start" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Ink}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="HorizontalTextAlignment" Value="Start" />
+        </Style>
+        <Style x:Key="ValueLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#12301F" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalTextAlignment" Value="Start" />
+            <Setter Property="LineBreakMode" Value="MiddleTruncation" />
+        </Style>
+        <!-- أيقونات FontAwesome: Label بخط FA وحرف من Services/Fa.cs -->
+        <Style x:Key="Fa" TargetType="Label">
+            <Setter Property="FontFamily" Value="FA" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="TextColor" Value="{StaticResource Ink}" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+
+        <!-- بطاقات -->
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="Stroke" Value="{StaticResource CardStroke}" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="StrokeShape">
+                <Setter.Value><RoundRectangle CornerRadius="16" /></Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FieldBox" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource Field}" />
+            <Setter Property="Stroke" Value="{StaticResource FieldStroke}" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="StrokeShape">
+                <Setter.Value><RoundRectangle CornerRadius="12" /></Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ElevatedCard" TargetType="Border" BasedOn="{StaticResource CardBorder}" />
+        <Style x:Key="GlassCard" TargetType="Border" BasedOn="{StaticResource CardBorder}" />
+
+        <!-- حقول الإدخال (داخل FieldBox) -->
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="#12301F" />
+            <Setter Property="PlaceholderColor" Value="{StaticResource Faint}" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="FontFamily" Value="Tajawal" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="HeightRequest" Value="50" />
+        </Style>
+        <Style TargetType="SearchBar">
+            <Setter Property="TextColor" Value="#12301F" />
+            <Setter Property="PlaceholderColor" Value="{StaticResource Faint}" />
+            <Setter Property="CancelButtonColor" Value="{StaticResource Ink}" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="FontFamily" Value="Tajawal" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+
+        <!-- أزرار -->
+        <Style x:Key="BaseButton" TargetType="Button">
+            <Setter Property="TextColor" Value="{StaticResource White}" />
+            <Setter Property="BackgroundColor" Value="{StaticResource Ink}" />
+            <Setter Property="FontFamily" Value="Tajawal" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="18,13" />
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource BaseButton}" />
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}" />
+        <Style x:Key="PillButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+            <Setter Property="CornerRadius" Value="26" />
+        </Style>
+        <!-- زر أبيض بحد أحمر (يُستخدم داخل البطاقات للإجراء الثانوي) -->
+        <Style x:Key="GhostButton" TargetType="Button">
+            <Setter Property="TextColor" Value="{StaticResource Ink}" />
+            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="BorderColor" Value="{StaticResource CardStroke}" />
+            <Setter Property="BorderWidth" Value="2" />
+            <Setter Property="FontFamily" Value="Tajawal" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+        <Style x:Key="ElevatedButton" TargetType="Button" BasedOn="{StaticResource GhostButton}" />
+
+        <Style TargetType="ActivityIndicator">
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="Color" Value="{StaticResource Ink}" />
+        </Style>
+        <Style TargetType="ProgressBar">
+            <Setter Property="ProgressColor" Value="{StaticResource Ink}" />
+        </Style>
+    </Application.Resources>
+</Application>

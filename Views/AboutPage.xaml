@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="YrPlayerProMobile.Views.AboutPage"
+             Title="عن التطبيق">
+
+    <ScrollView>
+        <StackLayout Spacing="14" Padding="14,18,14,28">
+
+            <StackLayout Spacing="8" HorizontalOptions="Center">
+                <Border Padding="0" WidthRequest="110" HeightRequest="110" BackgroundColor="White" Stroke="White">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="28" /></Border.StrokeShape>
+                    <Image Source="yrp3d_logo.png" Aspect="AspectFit" />
+                </Border>
+                <Label Text="Yr Player Pro" FontSize="30" FontAttributes="Bold" />
+                <Border Padding="14,5" BackgroundColor="#33FFFFFF" Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Label Text="الإصدار 1.12 · نسخة الهاتف" FontSize="13" />
+                </Border>
+            </StackLayout>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Label Text="&#xf26c;" Style="{StaticResource Fa}" FontSize="22" />
+                        <Label Grid.Column="1" Text="قنوات مباشرة فقط" Style="{StaticResource CardTitle}"
+                               HorizontalTextAlignment="Start" />
+                    </Grid>
+                    <Label Style="{StaticResource CardText}"
+                           Text="تعرض نسخة الهاتف القنوات الحية من قوائمك، دون أفلام أو مسلسلات، مع ترتيب قنوات beIN أولاً ثم القنوات العربية ثم باقي اللغات." />
+                    <Label Style="{StaticResource CardText}"
+                           Text="قسم «الأكثر مشاهدة» يحفظ القنوات التي تفتحها كثيراً على هذا الهاتف." />
+                    <Label Style="{StaticResource CardText}"
+                           Text="كل قناة تُفتح في صفحة مشاهدة مستقلة بالعرض وملء الشاشة: لمسة لإظهار الأزرار، سحب لأعلى/أسفل لتبديل القناة، ودرج للقنوات ونسبة عرض قابلة للتغيير." />
+                </StackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Label Text="&#xf007;" Style="{StaticResource Fa}" FontSize="22" />
+                        <Label Grid.Column="1" Text="الحساب والاشتراك" Style="{StaticResource CardTitle}"
+                               HorizontalTextAlignment="Start" />
+                    </Grid>
+                    <Label Style="{StaticResource CardText}"
+                           Text="الدخول بحساب الحاسوب عبر MAC وDevice Key مرة واحدة فقط؛ يُحفظ الدخول على الهاتف ويُستخدم تلقائياً حتى تسجّل الخروج." />
+                    <Label Style="{StaticResource CardText}"
+                           Text="تبويب «حسابي» يعرض بياناتك مع نسخ سريع لكل قيمة، وتفعيل الكوبون من أي وقت." />
+                    <Label Style="{StaticResource CardText}"
+                           Text="تسجيل الخروج يمسح بيانات الدخول من الهاتف، ثم تدخل بحساب آخر متى شئت." />
+                </StackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Label Text="&#xf1fc;" Style="{StaticResource Fa}" FontSize="22" />
+                        <Label Grid.Column="1" Text="الواجهة" Style="{StaticResource CardTitle}"
+                               HorizontalTextAlignment="Start" />
+                    </Grid>
+                    <Label Style="{StaticResource CardText}"
+                           Text="كل الشاشات بالعربية ومن اليمين إلى اليسار، بخط Tajawal وأيقونات FontAwesome، وتنبيهات بأسلوب SweetAlert." />
+                </StackLayout>
+            </Border>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

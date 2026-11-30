@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:YrPlayerProMobile.Views"
+             xmlns:models="clr-namespace:YrPlayerProMobile.Models"
+             x:Class="YrPlayerProMobile.Views.ChannelsPage"
+             x:DataType="views:ChannelsPage">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- شرائح التصنيفات -->
+        <CollectionView x:Name="CategoryBar" Grid.Row="0" ItemsSource="{Binding Categories}"
+                        SelectionMode="Single" SelectedItem="{Binding SelectedCategory}"
+                        SelectionChanged="OnCategoryChanged" HeightRequest="54"
+                        Margin="12,8,12,0" ItemsLayout="HorizontalList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Border Padding="18,0" Margin="3,5" HeightRequest="42" Stroke="White" StrokeThickness="2"
+                            BackgroundColor="White">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="21" /></Border.StrokeShape>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal" />
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{StaticResource AppBarDark}" />
+                                        <Setter TargetName="ChipLabel" Property="Label.TextColor" Value="White" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Label x:Name="ChipLabel" Text="{Binding .}" TextColor="{StaticResource Ink}" FontSize="14"
+                               FontAttributes="Bold" VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- البحث -->
+        <Border x:Name="SearchRow" Grid.Row="1" Style="{StaticResource FieldBox}" Margin="12,4,12,4"
+                BackgroundColor="White" Stroke="White">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                <Label Grid.Column="0" Text="&#xf002;" Style="{StaticResource Fa}" FontSize="16" />
+                <SearchBar Grid.Column="1" Placeholder="ابحث عن قناة..." TextChanged="OnSearchChanged"
+                           HeightRequest="44" HorizontalTextAlignment="Start" />
+            </Grid>
+        </Border>
+
+        <Label Grid.Row="2" Text="{Binding CountText}" FontSize="12" TextColor="{StaticResource Muted}"
+               Margin="16,0,16,4" HorizontalTextAlignment="Start" />
+
+        <!-- شبكة القنوات: 3 أعمدة -->
+        <CollectionView x:Name="ChannelList" Grid.Row="3" ItemsSource="{Binding Visible}"
+                        SelectionMode="Single" SelectionChanged="OnSelectionChanged"
+                        RemainingItemsThreshold="10" RemainingItemsThresholdReached="OnMoreItemsNeeded"
+                        Margin="10,0,10,10">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="3" VerticalItemSpacing="10" HorizontalItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <StackLayout Padding="24" VerticalOptions="Center" Spacing="10">
+                    <Label Text="&#xf002;" FontFamily="FA" FontSize="48" TextColor="White" Opacity="0.9" />
+                    <Label Text="لا توجد قنوات مطابقة" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="جرّب اسماً آخر أو اختر تصنيفاً مختلفاً." TextColor="{StaticResource Muted}" />
+                </StackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Channel">
+                    <Border Style="{StaticResource CardBorder}" Padding="6,10,6,12" HeightRequest="132"
+                            VerticalOptions="Start" Loaded="OnCardLoaded">
+                        <Grid RowDefinitions="64,Auto" RowSpacing="4" VerticalOptions="Start">
+                            <Image Grid.Row="0" Source="{Binding LogoUrl, Converter={StaticResource LogoSourceConverter}}"
+                                   Aspect="AspectFit" HeightRequest="64" />
+                            <Label Grid.Row="1" Text="{Binding Name}" TextColor="{StaticResource InkSoft}"
+                                   FontSize="12" MaxLines="2" LineBreakMode="TailTruncation"
+                                   HorizontalTextAlignment="Center" HeightRequest="38" VerticalTextAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

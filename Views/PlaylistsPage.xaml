@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:YrPlayerProMobile.Views"
+             xmlns:models="clr-namespace:YrPlayerProMobile.Models"
+             x:Class="YrPlayerProMobile.Views.PlaylistsPage"
+             x:DataType="views:PlaylistsPage"
+             Title="قوائم التشغيل">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="القائمة" Clicked="OnMenuClicked" Order="Primary">
+            <ToolbarItem.IconImageSource>
+                <FontImageSource FontFamily="FA" Glyph="&#xf0c9;" Color="White" Size="22" />
+            </ToolbarItem.IconImageSource>
+        </ToolbarItem>
+        <ToolbarItem Text="تحديث" Clicked="OnRefreshClicked" Order="Primary">
+            <ToolbarItem.IconImageSource>
+                <FontImageSource FontFamily="FA" Glyph="&#xf021;" Color="White" Size="20" />
+            </ToolbarItem.IconImageSource>
+        </ToolbarItem>
+        <ToolbarItem Text="Xtream+" Clicked="OnAddXtreamClicked" Order="Secondary" />
+        <ToolbarItem Text="خروج" Clicked="OnLogoutClicked" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <Grid RowDefinitions="Auto,*,Auto" Padding="14,12,14,10"
+              IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+
+            <!-- زر إضافة قائمة جديدة: بطاقة بيضاء بنمط Yacine -->
+            <StackLayout x:Name="Header" Grid.Row="0" Spacing="10" Padding="0,0,0,10">
+                <Border Style="{StaticResource CardBorder}" Padding="14,14">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAddFromSiteClicked" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="&#xf055;" Style="{StaticResource Fa}" FontSize="26" />
+                        <Label Grid.Column="1" Text="إضافة قائمة جديدة من الموقع" Style="{StaticResource CardTitle}"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="&#xf053;" Style="{StaticResource Fa}" FontSize="16" />
+                    </Grid>
+                </Border>
+            </StackLayout>
+
+            <CollectionView Grid.Row="1" x:Name="List" ItemsSource="{Binding Items}"
+                            SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="28" VerticalOptions="Center" Spacing="10">
+                        <Label Text="&#xf03a;" FontFamily="FA" FontSize="54" TextColor="White" Opacity="0.9" />
+                        <Label Text="لا توجد قوائم بعد" FontSize="20" FontAttributes="Bold" />
+                        <Label Text="أضف قائمة من الموقع ثم اضغط تحديث." TextColor="{StaticResource Muted}" />
+                    </StackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:RemotePlaylist">
+                        <Border Style="{StaticResource CardBorder}" Padding="14,16" Loaded="OnCardLoaded">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Border Grid.Column="0" WidthRequest="46" HeightRequest="46" Padding="0"
+                                        BackgroundColor="#E6F4EC" Stroke="Transparent">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="13" /></Border.StrokeShape>
+                                    <Label Text="&#xf26c;" Style="{StaticResource Fa}" FontSize="21" />
+                                </Border>
+                                <StackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" FontSize="19"
+                                           HorizontalTextAlignment="Start" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding XtreamServer}" Style="{StaticResource CardText}" FontSize="12"
+                                           LineBreakMode="MiddleTruncation" />
+                                </StackLayout>
+                                <StackLayout Grid.Column="2" Spacing="5" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Border Padding="9,3" BackgroundColor="#E6F4EC" Stroke="Transparent">
+                                        <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                                        <Label Text="{Binding Type}" TextColor="{StaticResource Ink}" FontSize="11"
+                                               FontAttributes="Bold" />
+                                    </Border>
+                                    <Label Text="مفعّلة" IsVisible="{Binding IsActive}"
+                                           TextColor="{StaticResource Success}" FontSize="11" FontAttributes="Bold" />
+                                </StackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Grid.Row="2" Text="تُحدَّث القوائم تلقائياً عند فتح التطبيق"
+                   TextColor="{StaticResource Muted}" FontSize="12" Padding="0,8,0,0" />
+        </Grid>
+
+        <!-- شاشة التحميل -->
+        <Grid IsVisible="{Binding IsLoading}" BackgroundColor="#E6006233" Padding="20">
+            <StackLayout VerticalOptions="Center" Spacing="14">
+                <StackLayout x:Name="SkeletonGroup" Spacing="12">
+                    <Border Style="{StaticResource CardBorder}" HeightRequest="76" Opacity="0.75" />
+                    <Border Style="{StaticResource CardBorder}" HeightRequest="76" Opacity="0.6" />
+                    <Border Style="{StaticResource CardBorder}" HeightRequest="76" Opacity="0.45" />
+                </StackLayout>
+                <Label Text="جاري تحميل القنوات..." FontSize="18" FontAttributes="Bold" />
+                <ProgressBar Progress="{Binding Progress}" ProgressColor="White" />
+                <Label Text="{Binding ProgressText}" TextColor="{StaticResource Muted}" />
+            </StackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

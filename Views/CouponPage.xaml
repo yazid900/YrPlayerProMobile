@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="YrPlayerProMobile.Views.CouponPage">
+
+    <ScrollView>
+        <StackLayout Padding="16,30,16,28" Spacing="14">
+
+            <StackLayout Spacing="8" HorizontalOptions="Center">
+                <Border Padding="0" WidthRequest="84" HeightRequest="84" BackgroundColor="White" Stroke="White">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="42" /></Border.StrokeShape>
+                    <Label Text="&#xf145;" Style="{StaticResource Fa}" FontSize="34" />
+                </Border>
+                <Label Text="انتهت أيام التجربة" FontSize="27" FontAttributes="Bold" />
+                <Label Text="أرسل قالب حسابك للمالك عبر واتساب، ثم أدخل الكود بعد الدفع اليدوي."
+                       TextColor="{StaticResource Muted}" FontSize="14" />
+            </StackLayout>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackLayout Spacing="12">
+                    <Label Text="بيانات حسابك" Style="{StaticResource CardTitle}" FontSize="19" />
+                    <Border Style="{StaticResource FieldBox}" Padding="12,10">
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="8">
+                            <Label Grid.Row="0" Text="اسم المستخدم" Style="{StaticResource FieldLabel}" />
+                            <Label Grid.Row="0" Grid.Column="1" x:Name="UsernameLabel" Text="—" Style="{StaticResource ValueLabel}" />
+                            <Label Grid.Row="1" Text="MAC" Style="{StaticResource FieldLabel}" />
+                            <Label Grid.Row="1" Grid.Column="1" x:Name="MacLabel" Text="—" Style="{StaticResource ValueLabel}" />
+                            <Label Grid.Row="2" Text="Device Key" Style="{StaticResource FieldLabel}" />
+                            <Label Grid.Row="2" Grid.Column="1" x:Name="KeyLabel" Text="—" Style="{StaticResource ValueLabel}" />
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="WhatsAppRow" Padding="14,12" BackgroundColor="#25D366" Stroke="Transparent">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnWhatsAppClicked" /></Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Label Text="&#xf232;" FontFamily="FA" FontSize="24" TextColor="White" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="مراسلة المالك على واتساب" FontSize="16" FontAttributes="Bold"
+                                   HorizontalTextAlignment="Start" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                    <Button x:Name="CopyButton" Text="نسخ قالب الحساب" Style="{StaticResource GhostButton}"
+                            Clicked="OnCopyClicked" />
+                </StackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackLayout Spacing="12">
+                    <Label Text="تفعيل الكود" Style="{StaticResource CardTitle}" FontSize="19" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Entry x:Name="CodeEntry" Placeholder="أدخل الكود الذي أرسله المالك" ReturnType="Done"
+                               Completed="OnCodeCompleted" FlowDirection="LeftToRight" />
+                    </Border>
+                    <Button x:Name="ActivateButton" Text="تفعيل الكود مدى الحياة" Style="{StaticResource PrimaryButton}"
+                            Clicked="OnActivateClicked" />
+                    <Button x:Name="RefreshButton" Text="تحديث حالة الحساب" Style="{StaticResource GhostButton}"
+                            Clicked="OnRefreshClicked" />
+                    <ActivityIndicator x:Name="Busy" IsRunning="False" />
+                    <Label x:Name="MessageLabel" TextColor="{StaticResource Success}" IsVisible="False" />
+                </StackLayout>
+            </Border>
+
+            <Label Text="يدفع العميل يدوياً عبر واتساب، ثم يرسل المالك كوداً صالحاً مدى الحياة."
+                   TextColor="{StaticResource Muted}" FontSize="12" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

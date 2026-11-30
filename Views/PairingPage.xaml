@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="YrPlayerProMobile.Views.PairingPage">
+
+    <Grid>
+        <ScrollView>
+            <StackLayout Padding="18,36,18,28" Spacing="16">
+
+                <StackLayout x:Name="LoginHeader" Spacing="6" HorizontalOptions="Center">
+                    <Border Padding="0" WidthRequest="92" HeightRequest="92" BackgroundColor="White" Stroke="White">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="24" /></Border.StrokeShape>
+                        <Image Source="yrp3d_logo.png" Aspect="AspectFit" />
+                    </Border>
+                    <Label Text="Yr Player Pro" FontSize="30" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="اختر طريقة الدخول المناسبة لك" FontSize="14" TextColor="#E8F5EE" />
+                </StackLayout>
+
+                <Border x:Name="LoginCard" Style="{StaticResource CardBorder}" Padding="16">
+                    <StackLayout Spacing="12">
+                        <Label Text="تسجيل الدخول" Style="{StaticResource CardTitle}" FontSize="22" />
+
+                        <!-- اختيار طريقة الدخول -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Border x:Name="DeviceModeBorder" Stroke="{StaticResource AppBarDark}" StrokeThickness="2" BackgroundColor="#E6F4EC" Padding="10,10">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnDeviceModeTapped" /></Border.GestureRecognizers>
+                                <StackLayout Spacing="4" InputTransparent="True">
+                                    <Label Text="&#xf3cd;" Style="{StaticResource Fa}" FontSize="22" HorizontalOptions="Center" />
+                                    <Label x:Name="DeviceModeTitle" Text="هذا الجهاز" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Ink}" HorizontalTextAlignment="Center" />
+                                    <Label Text="دخول مباشر بـ MAC الجهاز" FontSize="11" TextColor="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+                            </Border>
+
+                            <Border x:Name="AccountModeBorder" Grid.Column="1" Stroke="{StaticResource FieldStroke}" StrokeThickness="1.5" BackgroundColor="White" Padding="10,10">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnAccountModeTapped" /></Border.GestureRecognizers>
+                                <StackLayout Spacing="4" InputTransparent="True">
+                                    <Label Text="&#xf2c2;" Style="{StaticResource Fa}" FontSize="22" HorizontalOptions="Center" />
+                                    <Label x:Name="AccountModeTitle" Text="حساب آخر" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Ink}" HorizontalTextAlignment="Center" />
+                                    <Label Text="دخول بـ MAC و Device Key" FontSize="11" TextColor="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+                            </Border>
+                        </Grid>
+
+                        <!-- وضع الجهاز -->
+                        <StackLayout x:Name="DevicePanel" Spacing="10" IsVisible="True">
+                            <Border BackgroundColor="{StaticResource Field}" Stroke="{StaticResource FieldStroke}" Padding="12">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                    <Label Text="&#xf3cd;" Style="{StaticResource Fa}" FontSize="18" VerticalOptions="Center" />
+                                    <StackLayout Grid.Column="1" Spacing="2">
+                                        <Label Text="MAC جهاز الأندرويد" Style="{StaticResource FieldLabel}" FontSize="12" />
+                                        <Label x:Name="DeviceMacLabel" Text="--:--:--:--:--:--" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource Ink}" FlowDirection="LeftToRight" HorizontalTextAlignment="Start" />
+                                    </StackLayout>
+                                </Grid>
+                            </Border>
+
+                            <Label Text="اسم المستخدم (اختياري)" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FieldBox}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <Label Text="&#xf007;" Style="{StaticResource Fa}" FontSize="18" />
+                                    <Entry Grid.Column="1" x:Name="DeviceUserEntry" Placeholder="اسم يظهر في حسابك" ReturnType="Done" Completed="OnDeviceLoginCompleted" />
+                                </Grid>
+                            </Border>
+
+                            <Label Style="{StaticResource CardText}" FontSize="12" HorizontalTextAlignment="Start"
+                                   Text="سيتم الدخول/إنشاء الحساب مباشرة باستخدام MAC هذا الجهاز. يتم حفظ الدخول تلقائياً." />
+
+                            <Label x:Name="DeviceStatusLabel" Text="جاري تجهيز حساب هذا الجهاز..."
+                                   TextColor="{StaticResource Success}" FontSize="12" HorizontalTextAlignment="Start" />
+
+                            <Button x:Name="DeviceLoginButton" Text="دخول مباشر بهذا الجهاز" Style="{StaticResource PrimaryButton}"
+                                    Clicked="OnDeviceLoginClicked" />
+                        </StackLayout>
+
+                        <!-- وضع حساب آخر -->
+                        <StackLayout x:Name="AccountPanel" Spacing="10" IsVisible="False">
+                            <Label Style="{StaticResource CardText}" HorizontalTextAlignment="Start"
+                                   Text="أدخل MAC و Device Key لحساب آخر (حاسوب أو جهاز آخر)." />
+
+                            <Label Text="MAC الجهاز" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FieldBox}">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                    <Label Text="&#xf108;" Style="{StaticResource Fa}" FontSize="18" />
+                                    <Entry Grid.Column="1" x:Name="MacEntry" Placeholder="00:11:22:33:44:55" ReturnType="Next"
+                                           FlowDirection="LeftToRight" Completed="OnMacCompleted" />
+                                    <Label Grid.Column="2" Text="&#xf0ea;" Style="{StaticResource Fa}" FontSize="18" Padding="6">
+                                        <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnPasteMacTapped" /></Label.GestureRecognizers>
+                                    </Label>
+                                </Grid>
+                            </Border>
+
+                            <Label Text="Device Key" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FieldBox}">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                                    <Label Text="&#xf084;" Style="{StaticResource Fa}" FontSize="18" />
+                                    <Entry Grid.Column="1" x:Name="KeyEntry" Placeholder="669804" IsPassword="True" ReturnType="Done"
+                                           FlowDirection="LeftToRight" Completed="OnKeyCompleted" />
+                                    <Label Grid.Column="2" x:Name="EyeGlyph" Text="&#xf06e;" Style="{StaticResource Fa}" FontSize="18" Padding="6">
+                                        <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnToggleKeyTapped" /></Label.GestureRecognizers>
+                                    </Label>
+                                    <Label Grid.Column="3" Text="&#xf0ea;" Style="{StaticResource Fa}" FontSize="18" Padding="6">
+                                        <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnPasteKeyTapped" /></Label.GestureRecognizers>
+                                    </Label>
+                                </Grid>
+                            </Border>
+
+                            <Button x:Name="LoginButton" Text="دخول بالحساب" Style="{StaticResource PrimaryButton}"
+                                    Clicked="OnLoginClicked" />
+                        </StackLayout>
+
+                        <!-- خيارات متقدمة -->
+                        <Label Text="خيارات متقدمة" TextColor="{StaticResource Info}" FontSize="12" FontAttributes="Bold"
+                               HorizontalTextAlignment="Start" Padding="0,2">
+                            <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnAdvancedTapped" /></Label.GestureRecognizers>
+                        </Label>
+                        <StackLayout x:Name="AdvancedPanel" IsVisible="False" Spacing="6">
+                            <Label Text="رابط الموقع" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FieldBox}">
+                                <Entry x:Name="SiteEntry" Keyboard="Url" ReturnType="Done" FlowDirection="LeftToRight" />
+                            </Border>
+                        </StackLayout>
+
+                        <Button Text="إضافة مصدر Xtream مباشرة" Style="{StaticResource PrimaryButton}"
+                                Clicked="OnAddXtreamClicked" BackgroundColor="{StaticResource AppBarDark}" />
+
+                        <ActivityIndicator x:Name="Busy" IsRunning="False" Color="{StaticResource AppBarDark}" />
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" HorizontalOptions="Center">
+                            <Label Text="&#xf023;" Style="{StaticResource Fa}" FontSize="13" TextColor="{StaticResource Faint}" />
+                            <Label Grid.Column="1" Text="يُحفظ الدخول على هذا الهاتف حتى تسجّل الخروج" Style="{StaticResource CardText}" FontSize="12" />
+                        </Grid>
+                    </StackLayout>
+                </Border>
+
+                <Label Text="قنوات مباشرة فقط · واجهة عربية وسريعة" TextColor="#E8F5EE" FontSize="12" HorizontalTextAlignment="Center" />
+            </StackLayout>
+        </ScrollView>
+
+        <!-- شاشة الدخول التلقائي -->
+        <Grid x:Name="AutoPanel" IsVisible="False" Background="{StaticResource PageGradient}">
+            <StackLayout VerticalOptions="Center" Spacing="16" HorizontalOptions="Center">
+                <Border Padding="0" WidthRequest="96" HeightRequest="96" BackgroundColor="White" Stroke="White">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="26" /></Border.StrokeShape>
+                    <Image Source="yrp3d_logo.png" Aspect="AspectFit" />
+                </Border>
+                <Label Text="جاري الدخول إلى حسابك..." FontSize="18" FontAttributes="Bold" TextColor="White" />
+                <ActivityIndicator IsRunning="True" Color="White" />
+            </StackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

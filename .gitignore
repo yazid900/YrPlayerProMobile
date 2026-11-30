@@ -1,0 +1,22 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+.vs/
+*.user
+*.suo
+
+# OS-generated files
+.DS_Store
+
+# Signing keys & build artifacts (NEVER commit these)
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.apk
+*.aab
+*.idsig
+.idea/
+*.iml

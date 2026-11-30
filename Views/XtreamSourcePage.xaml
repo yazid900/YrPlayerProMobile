@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="YrPlayerProMobile.Views.XtreamSourcePage"
+             Title="إضافة مصدر Xtream"
+             FlowDirection="RightToLeft"
+             Background="{StaticResource PageGradient}">
+
+    <ScrollView>
+        <StackLayout Padding="16,20,16,28" Spacing="14">
+
+            <Border Style="{StaticResource CardBorder}" Padding="16">
+                <StackLayout Spacing="6">
+                    <Label Text="إضافة مصدر Xtream" Style="{StaticResource CardTitle}" FontSize="22" />
+                    <Label Text="أدخل رابط السيرفر واسم المستخدم وكلمة المرور. سيتم فتح القنوات مباشرة."
+                           Style="{StaticResource CardText}" />
+                </StackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}" Padding="16">
+                <StackLayout Spacing="10">
+                    <Label Text="رابط السيرفر" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Text="&#xf0ac;" Style="{StaticResource Fa}" FontSize="18" />
+                            <Entry Grid.Column="1" x:Name="ServerEntry" Placeholder="http://nobeltv.live:8080"
+                                   Keyboard="Url" ReturnType="Next" FlowDirection="LeftToRight"
+                                   Text="http://nobeltv.live:8080" Completed="OnUserCompleted" />
+                        </Grid>
+                    </Border>
+
+                    <Label Text="اسم المستخدم" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Text="&#xf007;" Style="{StaticResource Fa}" FontSize="18" />
+                            <Entry Grid.Column="1" x:Name="UserEntry" Placeholder="Username"
+                                   ReturnType="Next" FlowDirection="LeftToRight"
+                                   Text="890074552136" Completed="OnPasswordCompleted" />
+                        </Grid>
+                    </Border>
+
+                    <Label Text="كلمة المرور" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                            <Label Text="&#xf084;" Style="{StaticResource Fa}" FontSize="18" />
+                            <Entry Grid.Column="1" x:Name="PasswordEntry" Placeholder="Password" IsPassword="True"
+                                   ReturnType="Done" FlowDirection="LeftToRight"
+                                   Text="985662335417" Completed="OnConnectClicked" />
+                            <Label Grid.Column="2" Text="&#xf06e;" Style="{StaticResource Fa}" FontSize="18" Padding="6">
+                                <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnTogglePasswordTapped" /></Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                    </Border>
+
+                    <Button x:Name="ConnectButton" Text="اتصال وعرض القنوات" Style="{StaticResource PrimaryButton}"
+                            Clicked="OnConnectClicked" />
+                    <ActivityIndicator x:Name="Busy" IsRunning="False" Color="{StaticResource AppBarDark}" />
+                    <Label x:Name="BusyStatus" Text="جاري تحميل القنوات..." IsVisible="False" TextColor="{StaticResource Ink}" FontSize="12" HorizontalTextAlignment="Center" />
+                </StackLayout>
+            </Border>
+
+            <Label Text="سيتم حفظ هذا المصدر على الجهاز وفتحه مباشرة من قائمة القنوات." TextColor="{StaticResource Muted}" FontSize="12" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

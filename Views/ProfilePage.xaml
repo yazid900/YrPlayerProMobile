@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="YrPlayerProMobile.Views.ProfilePage"
+             Title="حسابي">
+
+    <ScrollView>
+        <StackLayout Padding="14,18,14,28" Spacing="14">
+
+            <StackLayout Spacing="8" HorizontalOptions="Center">
+                <Border Padding="0" WidthRequest="84" HeightRequest="84" BackgroundColor="White" Stroke="White">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="42" /></Border.StrokeShape>
+                    <Label Text="&#xf007;" Style="{StaticResource Fa}" FontSize="36" />
+                </Border>
+                <Label Text="حسابي" FontSize="28" FontAttributes="Bold" />
+                <Label Text="بياناتك واشتراكك في مكان واحد" TextColor="{StaticResource Muted}" FontSize="13" />
+            </StackLayout>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackLayout Spacing="12">
+                    <Label Text="بيانات حسابك" Style="{StaticResource CardTitle}" FontSize="19" />
+                    <Label Text="اضغط على أيقونة النسخ بجانب كل قيمة." Style="{StaticResource CardText}" FontSize="12"
+                           HorizontalTextAlignment="Center" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="MAC" Style="{StaticResource FieldLabel}" VerticalOptions="Center" />
+                        <Label Grid.Row="0" Grid.Column="1" x:Name="MacValueLabel" Text="—" Style="{StaticResource ValueLabel}" VerticalOptions="Center" />
+                        <Border Grid.Row="0" Grid.Column="2" WidthRequest="36" HeightRequest="36" Padding="0" BackgroundColor="#E6F4EC" Stroke="Transparent">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCopyMacClicked" /></Border.GestureRecognizers>
+                            <Label Text="&#xf0c5;" Style="{StaticResource Fa}" FontSize="15" />
+                        </Border>
+                        <Label Grid.Row="1" Grid.Column="0" Text="Device Key" Style="{StaticResource FieldLabel}" VerticalOptions="Center" />
+                        <Label Grid.Row="1" Grid.Column="1" x:Name="KeyValueLabel" Text="—" Style="{StaticResource ValueLabel}" VerticalOptions="Center" />
+                        <Border Grid.Row="1" Grid.Column="2" WidthRequest="36" HeightRequest="36" Padding="0" BackgroundColor="#E6F4EC" Stroke="Transparent">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCopyKeyClicked" /></Border.GestureRecognizers>
+                            <Label Text="&#xf0c5;" Style="{StaticResource Fa}" FontSize="15" />
+                        </Border>
+                        <Label Grid.Row="2" Grid.Column="0" Text="الموقع" Style="{StaticResource FieldLabel}" VerticalOptions="Center" />
+                        <Label Grid.Row="2" Grid.Column="1" x:Name="SiteValueLabel" Text="—" Style="{StaticResource ValueLabel}" VerticalOptions="Center" />
+                        <Border Grid.Row="2" Grid.Column="2" WidthRequest="36" HeightRequest="36" Padding="0" BackgroundColor="#E6F4EC" Stroke="Transparent">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCopySiteClicked" /></Border.GestureRecognizers>
+                            <Label Text="&#xf0c5;" Style="{StaticResource Fa}" FontSize="15" />
+                        </Border>
+                        <Label Grid.Row="3" Grid.Column="0" Text="الحالة" Style="{StaticResource FieldLabel}" VerticalOptions="Center" />
+                        <Label Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" x:Name="StatusLabel" Text="—"
+                               Style="{StaticResource ValueLabel}" LineBreakMode="WordWrap" />
+                    </Grid>
+                    <Border Padding="14,12" BackgroundColor="#E6F4EC" Stroke="Transparent">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCopyAllClicked" /></Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Label Text="&#xf24d;" Style="{StaticResource Fa}" FontSize="18" />
+                            <Label Grid.Column="1" Text="نسخ كل بيانات الحساب" TextColor="{StaticResource Ink}"
+                                   FontAttributes="Bold" HorizontalTextAlignment="Start" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </StackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackLayout Spacing="10">
+                    <Label Text="روابط سريعة" Style="{StaticResource CardTitle}" FontSize="19" />
+                    <Border x:Name="SupportRow" Padding="14,12" BackgroundColor="#F1FAF5" Stroke="#C9E6D6" StrokeThickness="1.5">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnSupportClicked" /></Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="30,*,Auto" ColumnSpacing="10">
+                            <Label Text="&#xf232;" FontFamily="FA" FontSize="20" TextColor="#25D366" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="تواصل مع المالك على واتساب" TextColor="{StaticResource Ink}" FontSize="15" FontAttributes="Bold"
+                                   HorizontalTextAlignment="Start" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="&#xf053;" FontFamily="FA" FontSize="13" TextColor="{StaticResource Faint}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Padding="14,12" BackgroundColor="#F1FAF5" Stroke="#C9E6D6" StrokeThickness="1.5">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenSiteClicked" /></Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="30,*,Auto" ColumnSpacing="10">
+                            <Label Text="&#xf0ac;" FontFamily="FA" FontSize="20" TextColor="{StaticResource Ink}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="فتح الموقع" TextColor="{StaticResource Ink}" FontSize="15" FontAttributes="Bold"
+                                   HorizontalTextAlignment="Start" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="&#xf053;" FontFamily="FA" FontSize="13" TextColor="{StaticResource Faint}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Padding="14,12" BackgroundColor="#F1FAF5" Stroke="#C9E6D6" StrokeThickness="1.5">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenDashboardClicked" /></Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="30,*,Auto" ColumnSpacing="10">
+                            <Label Text="&#xf055;" FontFamily="FA" FontSize="20" TextColor="{StaticResource Ink}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="إضافة قائمة جديدة من الموقع" TextColor="{StaticResource Ink}" FontSize="15" FontAttributes="Bold"
+                                   HorizontalTextAlignment="Start" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="&#xf053;" FontFamily="FA" FontSize="13" TextColor="{StaticResource Faint}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </StackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackLayout Spacing="12">
+                    <Label Text="تفعيل بالكوبون" Style="{StaticResource CardTitle}" FontSize="19" />
+                    <Label Text="أدخل الكود الذي أرسله المالك لتفعيل الحساب من أي وقت." Style="{StaticResource CardText}"
+                           HorizontalTextAlignment="Center" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Entry x:Name="CouponEntry" Placeholder="أدخل كود التفعيل" ReturnType="Done"
+                               Completed="OnCouponCompleted" FlowDirection="LeftToRight" />
+                    </Border>
+                    <Button x:Name="ActivateCouponButton" Text="تفعيل الكوبون" Style="{StaticResource PrimaryButton}"
+                            Clicked="OnActivateCouponClicked" />
+                    <Button x:Name="RefreshStatusButton" Text="تحديث حالة الحساب" Style="{StaticResource GhostButton}"
+                            Clicked="OnRefreshStatusClicked" />
+                    <ActivityIndicator x:Name="CouponBusy" IsRunning="False" />
+                    <Label x:Name="CouponMessageLabel" TextColor="{StaticResource Success}" IsVisible="False" />
+                </StackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackLayout Spacing="10">
+                    <Label Text="المطوّر · يزيد" Style="{StaticResource CardTitle}" FontSize="20" />
+                    <Label Text="مطوّر Yr Player Pro — تطبيق قنوات مباشرة بواجهة عربية وسريعة." Style="{StaticResource CardText}"
+                           HorizontalTextAlignment="Center" />
+                    <Button x:Name="GitHubButton" Text="  GitHub" Style="{StaticResource GhostButton}" Clicked="OnGitHubClicked">
+                        <Button.ImageSource><FontImageSource FontFamily="FA" Glyph="&#xf09b;" Color="#006233" Size="20" /></Button.ImageSource>
+                    </Button>
+                    <Button x:Name="FacebookButton" Text="  Facebook" Style="{StaticResource GhostButton}" Clicked="OnFacebookClicked">
+                        <Button.ImageSource><FontImageSource FontFamily="FA" Glyph="&#xf09a;" Color="#006233" Size="20" /></Button.ImageSource>
+                    </Button>
+                    <Button x:Name="InstagramButton" Text="  Instagram" Style="{StaticResource GhostButton}" Clicked="OnInstagramClicked">
+                        <Button.ImageSource><FontImageSource FontFamily="FA" Glyph="&#xf16d;" Color="#006233" Size="20" /></Button.ImageSource>
+                    </Button>
+                </StackLayout>
+            </Border>
+
+            <Label Text="روابط خارجية تفتح في المتصفح أو التطبيق المناسب." TextColor="{StaticResource Muted}" FontSize="12" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
